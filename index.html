@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>cho chị đó 🍓</title>
+  <style>
+    .explanation {
+  display: none;
+  font-size: 14px;
+  color: #c71585;
+  margin-top: 8px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.3s ease;
+}
+
+.gift-item.active .explanation {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+  animation: popUp 0.4s ease;
+}
+
+@keyframes popUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+    .gift-item {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gift-item:hover {
+  transform: scale(1.02);
+  background-color: #ffe0ec;
+}
+
+.explanation {
+  display: none;
+  font-size: 14px;
+  color: #c71585;
+  margin-top: 8px;
+}
+.gift-item.active .explanation {
+  display: block;
+}
+
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+      overflow-x: hidden;
+    }
+
+    .box {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: #ff69b4;
+      font-size: 32px;
+    }
+
+    .gift {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .gift-item, .gift > div {
+      background-color: #fff;
+      border: 2px dashed pink;
+      border-radius: 15px;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      color: #ff1493;
+      box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+    }
+
+    #videoBox {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .myself {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .myself img {
+      width: 160px;
+      border-radius: 50%;
+      border: 3px solid #ff99cc;
+      box-shadow: 0 0 20px #ffccdd;
+    }
+
+    .falling {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>🎁 Gửi chị một đống quà ảo ảo đầy giá trị tinh thần 
+        ấn dô từng ô nhá chịiii😽</h1>
+
+  <div class="gift">
+  <div class="gift-item" onclick="toggleExplanation(this)">
+    🧠 Một phần não em cho chị xài ké
+    <p class="explanation">  Não em không giỏi lắm đâu... nhưng được nghĩ cùng chị là em vui... </p>
+  </div>
+
+  <div class="gift-item" onclick="toggleExplanation(this)">
+    🔋 5% pin cuối ngày của em
+    <p class="explanation">Tới cuối ngày em còn mỗi 5%, đáng lẽ để thở đó… mà thôi, chị cần thì em xài pin dự phòng luôn…</p>
+  </div>
+
+  <div class="gift-item" onclick="toggleExplanation(this)">
+    📱 Sóng cảm xúc không delay
+    <p class="explanation">Không cần chị nhắn “tui buồn”, em tự nhận mạng, vô mood tự động share với chị.Tuy dỗ được hay không thì không biết nhưng em nhiều chuyện. Mạng nhà em không lag đâu!</p>
+  </div>
+
+  <div class="gift-item" onclick="toggleExplanation(this)">
+   🧏 Em bật chế độ "chị nói – em nghe – em hơi hiểu hiểu 
+    <p class="explanation">Không cãi, không phản ứng...Nếu chị buồn, em bật chế độ im lặng + lắng nghe full combo 360 độ luôn</p>
+  </div>
+
+  <div class="gift-item" onclick="toggleExplanation(this)">
+    🌌 Một góc vũ trụ em dành riêng cho chị
+    <p class="explanation">Trong vũ trụ rộng lớn, em xây một chỗ nhỏ xinh dành riêng cho chị ngồi chill đó 💫</p>
+  </div>
+
+  <div class="gift-item" onclick="toggleExplanation(this)">
+    🧚 Nước suối niềm tin không đá
+    <p class="explanation">Uống thử đi, hàng nhà trồng – 100% tin tưởng, không lạnh nhạt, không nhạt nhẽo, không đá, full đường!</p>
+  </div>
+</div>
+
+    <button onclick="showVideo()">▶ Thấy công chúa cute bao giờ chưa chưa thì chị ấn dô đây đi</button>
+
+    <div id="videoBox">
+      <video width="320" height="240" controls>
+        <source src="videoem.mp4" type="video/mp4">
+        Trình duyệt không hỗ trợ video òi 😢
+      </video>
+      <p>Xem xong cho em 500 trịu cũng được hem saooo quan trọng tấm lòng 😳</p>
+    </div>
+  </div>
+
+  <div class="myself">
+    <audio id="bgMusic" loop>
+  <source src="nhacnen.mp3" type="audio/mp3">
+  Trình duyệt không hỗ trợ âm thanh òi 😢
+</audio>
+    <p>Chị thấy khỉ cuteee bao giờ chưa...em đó 💘</p>
+    <img src="congchua.jpg" alt="công chúa đẹp gái " />
+  </div>
+
+  <script>
+    function toggleExplanation(item) {
+  item.classList.toggle("active");
+}
+    function showVideo() {
+      document.getElementById("videoBox").style.display = "block";
+    }
+
+    // Hiệu ứng mèo, khỉ, tim rơi
+    const emojis = ["😺", "🐵", "💖", "🐾", "❤️", "😽"];
+
+    for (let i = 0; i < 30; i++) {
+      const fallItem = document.createElement("div");
+      fallItem.className = "falling";
+      fallItem.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      fallItem.style.left = Math.random() * 100 + "vw";
+      fallItem.style.animationDuration = 3 + Math.random() * 5 + "s";
+      fallItem.style.fontSize = (24 + Math.random() * 16) + "px";
+      document.body.appendChild(fallItem);
+    }
+    <!-- BỔ SUNG TRONG <script> ở cuối: -->
+let bgMusic = document.getElementById("bgMusic");
+let hasInteracted = false;
+
+document.body.addEventListener("click", function () {
+  if (!hasInteracted) {
+    bgMusic.play().catch(() => {
+      console.log("Phải tương tác mới phát nhạc được trên iOS 😢");
+    });
+    hasInteracted = true;
+  }
+});
+
+function showVideo() {
+  document.getElementById("videoBox").style.display = "block";
+  bgMusic.pause(); // Tắt nhạc nền khi mở video
+}
+  </script>
+
+</body>
+</html>
